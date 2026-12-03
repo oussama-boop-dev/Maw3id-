@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موعدي | Maw3idi</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f5f8fc;
+  color:#18324b;
+}
+header{
+  background:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 12px #00000008;
+}
+.logo{font-size:27px;font-weight:bold;color:#087fc1}
+nav a{
+  text-decoration:none;
+  color:#38536b;
+  margin:0 10px;
+  font-size:14px;
+}
+.hero{
+  padding:65px 7%;
+  text-align:center;
+  background:linear-gradient(135deg,#e5f5ff,#f7fbff);
+}
+.hero h1{font-size:36px;margin:0 0 15px}
+.hero h1 span{color:#0785c7}
+.hero p{color:#63788c;font-size:17px;line-height:1.8}
+.search{
+  background:white;
+  max-width:850px;
+  margin:30px auto 0;
+  padding:18px;
+  border-radius:15px;
+  display:flex;
+  gap:12px;
+  box-shadow:0 8px 30px #173a5610;
+}
+input,select{
+  flex:1;
+  min-width:0;
+  padding:15px;
+  border:1px solid #dce5ed;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+}
+button{
+  background:#087fc1;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:14px 25px;
+  font-size:15px;
+  cursor:pointer;
+}
+section{padding:45px 7%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:26px}
+.section-title p{color:#718398}
+.specialties{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.specialty{
+  background:white;
+  padding:25px 10px;
+  border-radius:13px;
+  text-align:center;
+  border:1px solid #eaf0f5;
+}
+.specialty .emoji{font-size:30px}
+.specialty h3{font-size:16px}
+.doctors{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.doctor{
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  border:1px solid #e8eef4;
+}
+.doctor .avatar{
+  width:65px;height:65px;
+  border-radius:50%;
+  background:#e1f3ff;
+  display:grid;
+  place-items:center;
+  font-size:30px;
+}
+.doctor h3{margin-bottom:5px}
+.doctor p{color:#708397;font-size:14px}
+.doctor button{width:100%;margin-top:10px}
+footer{
+  background:#12334d;
+  color:white;
+  padding:30px 7%;
+  text-align:center;
+  line-height:2;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav a{margin:0 4px;font-size:12px}
+  .hero{padding:50px 5%}
+  .hero h1{font-size:28px}
+  .search{flex-direction:column}
+  .specialties{grid-template-columns:repeat(2,1fr)}
+  .doctors{grid-template-columns:1fr}
+  section{padding:35px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">موعدي</div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#specialties">التخصصات</a>
+    <a href="#doctors">الأطباء</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>صحتك مهمة، <span>وموعدك أسهل</span></h1>
+  <p>اكتشف الأطباء واحجز موعدك الطبي بكل سهولة<br>
+  في مكان واحد ومن أي جهاز.</p>
+
+  <div class="search">
+    <input id="specialtySearch" placeholder="شنو التخصص؟">
+    <input id="citySearch" placeholder="المدينة">
+    <button onclick="searchDoctors()">ابحث الآن</button>
+  </div>
+</div>
+
+<section id="specialties">
+  <div class="section-title">
+    <h2>التخصصات الطبية</h2>
+    <p>اختار التخصص اللي محتاج</p>
+  </div>
+
+  <div class="specialties">
+    <div class="specialty"><div class="emoji">🩺</div><h3>طب عام</h3></div>
+    <div class="specialty"><div class="emoji">🦷</div><h3>طب الأسنان</h3></div>
+    <div class="specialty"><div class="emoji">❤️</div><h3>أمراض القلب</h3></div>
+    <div class="specialty"><div class="emoji">👁️</div><h3>طب العيون</h3></div>
+  </div>
+</section>
+
+<section id="doctors">
+  <div class="section-title">
+    <h2>الأطباء</h2>
+    <p>نماذج تجريبية لتصميم المنصة</p>
+  </div>
+
+  <div class="doctors" id="doctorList">
+    <div class="doctor" data-specialty="طب عام" data-city="بني ملال">
+      <div class="avatar">👨‍⚕️</div>
+      <h3>طبيب عام تجريبي</h3>
+      <p>التخصص: طب عام</p>
+      <p>المدينة: بني ملال</p>
+      <button onclick="alert('سيتم تفعيل الحجز في المرحلة القادمة')">احجز موعداً</button>
+    </div>
+
+    <div class="doctor" data-specialty="طب الأسنان" data-city="بني ملال">
+      <div class="avatar">👨‍⚕️</div>
+      <h3>طبيب أسنان تجريبي</h3>
+      <p>التخصص: طب الأسنان</p>
+      <p>المدينة: بني ملال</p>
+      <button onclick="alert('سيتم تفعيل الحجز في المرحلة القادمة')">احجز موعداً</button>
+    </div>
+
+    <div class="doctor" data-specialty="طب العيون" data-city="بني ملال">
+      <div class="avatar">👨‍⚕️</div>
+      <h3>طبيب عيون تجريبي</h3>
+      <p>التخصص: طب العيون</p>
+      <p>المدينة: بني ملال</p>
+      <button onclick="alert('سيتم تفعيل الحجز في المرحلة القادمة')">احجز موعداً</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>موعدي | Maw3idi</h2>
+  موعدك الطبي، أصبح أسهل
+  <br>
+  جميع الحقوق محفوظة © 2026
+</footer>
+
+<script>
+function searchDoctors(){
+  const specialty=document.getElementById('specialtySearch').value.trim();
+  const city=document.getElementById('citySearch').value.trim();
+  const doctors=document.querySelectorAll('.doctor');
+  let count=0;
+
+  doctors.forEach(doctor=>{
+    const s=doctor.dataset.specialty;
+    const c=doctor.dataset.city;
+    const match=(!specialty||s.includes(specialty))
+      &&(!city||c.includes(city));
+    doctor.style.display=match?'block':'none';
+    if(match) count++;
+  });
+
+  document.getElementById('doctors').scrollIntoView({behavior:'smooth'});
+  if(count===0) alert('ما لقيناش نتائج. جرب تخصص أو مدينة أخرى.');
+}
+</script>
+
+</body>
+</html>
